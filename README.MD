@@ -1,63 +1,85 @@
-# Ficha Digital – Peluquería Vicente Cortez (FD-VC)
+# Capstone Grupo 5 — Ficha Digital (Peluquería Vicente Cortez)
 
-Capstone 2026 · Ingeniería en Informática · Duoc UC · Sección 004D
+**Ficha Digital** es una aplicación web *mobile-first* desarrollada para la gestión operativa, clínica y comercial de la **Peluquería Vicente Cortez**^^. Reúne el registro digital de atenciones, control de tiempos de servicio, historial clínico y de insumos por cliente, seguimiento automatizado post-atención y el cálculo informativo de metas e incentivos para el equipo de estilistas.
 
-Repositorio de **documentación y evidencias** del proyecto. El código está en
-[VicenteCortez_Plataforma](https://github.com/xJonathanMx/VicenteCortez_Plataforma) y una copia de la versión
-entregada en `FASE 2/EVIDENCIAS PROYECTO/EVIDENCIAS DE SISTEMA/APLICACION`.
+Este repositorio contiene los entregables académicos (levantamiento, modelado UML/MER, arquitectura y gestión ágil) junto con el enlace al código fuente del sistema.
 
-## Descripción
+El código fuente del sistema está en el repositorio [VicenteCortez_Plataforma](https://github.com/xJonathanMx/VicenteCortez_Plataforma).
 
-Sistema web para que los peluqueros de la Peluquería Vicente Cortez registren desde el celular las fichas de atención
-de sus clientes: servicios, productos, fórmulas y observaciones. Reemplaza las fichas en papel, conserva el historial
-de cada cliente, envía por correo una valoración al día siguiente de la atención y calcula comisiones, metas e
-incentivos. Clienta: Violeta, Peluquería Vicente Cortez.
+### Estado del proyecto
 
-## Equipo
+El proyecto se encuentra en su etapa final de cierre y validación (pre-despliegue / versión `0.x.x`), desarrollado de forma iterativa e incremental bajo el marco de trabajo **Scrum** a lo largo de 4 Sprints de ejecución^^. Actualmente, los módulos principales están implementados e integrados con su documentación técnica y evidencias de pruebas, en preparación para la presentación y evaluación final del proyecto antes del inicio de la marcha blanca en el salón.
 
-| Integrante        | Rol Scrum            |
-| ----------------- | -------------------- |
-| Jonathan Molina   | Product Owner        |
-| Benjamín Monsalve | Scrum Master         |
-| Josefa Quirilao   | Equipo de Desarrollo |
+| **Módulo**                          | **Alcance presente en el código**                                                                                                                                             |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Acceso institucional y seguridad** | Autenticación por RUN y contraseña con hash, recuperación por correo, gestión de sesión y autorización estricta en servidor mediante roles y privilegios ( **RBAC** )^^. |
+| **Usuarios y habilidades**           | Registro de personal (administración y peluqueros internos/externos), asignación de especialidades, habilitación de servicios por nivel y borrado lógico con motivo^^.           |
+| **Clientes e historial clínico**    | Registro con validación de RUN, búsqueda rápida, asignación de estilista fijo y consulta cronológica de atenciones previas, diagnósticos e insumos aplicados^^.                |
+| **Catálogo de servicios e insumos** | Administración de ramas de servicio, variantes de calidad, precios, tiempos estimados e insumos del salón con trazabilidad histórica inmutable^^.                                 |
+| **Fichas de atención y ejecución** | Apertura de ficha multiservicio, control de inicio y término con temporizador, congelamiento de precios/comisiones vigentes y validación cruzada administrativa^^.                 |
+| **Seguimiento y recordatorios**      | Motor periódico (`procesar_envios`) para despacho automático de encuestas de valoración post-atención y recordatorios de renovación de tratamientos por correo^^.             |
+| **Beneficios, metas y reportería**  | Gestión de giftcards y promociones, seguimiento informativo de metas e incentivos mensuales por contrato y generación de reportes exportables a PDF y Excel^^.                     |
 
-Docentes: Mabel Herrera y Juan Pablo Mellado.
+La experiencia principal está diseñada con enfoque **mobile-first** para su uso desde teléfonos celulares y tablets dentro del salón, siendo igualmente accesible desde computadores de escritorio. El sistema no procesa pagos electrónicos, no emite boletas ni controla stock físico de bodega: las comisiones e incentivos se presentan exclusivamente de forma informativa.
 
-## Metodología
+### Organización del repositorio
 
-Scrum, del 13/08/2026 al 14/12/2026. Reunión de seguimiento con la clienta cada ~15 días (Sprint Review).
+**Plaintext**
 
-## Tecnologías y arquitectura
-
-Django 5.2 (Python 3.14), plantillas de Django con Bootstrap 5.3, PostgreSQL 16 en Supabase, Gunicorn y Docker
-Compose. Arquitectura cliente-servidor en capas, como monolito modular. Detalle en el DAS (C1) y en el Manual
-Técnico (C3).
-
-## Estructura
-
-```text
-FASE 2/
-├── EVIDENCIAS INDIVIDUALES/     diarios de reflexión (uno por integrante)
-├── EVIDENCIAS GRUPALES/         guías 2.4 y 2.6, formativa 2.3 y planilla de evaluación
-└── EVIDENCIAS PROYECTO/
-    ├── PRESENTACION PROYECTO/
-    ├── EVIDENCIAS DE DOCUMENTACION/   artefactos Scrum (01, 02, 03, 10) y documentos C1 a C3
-    └── EVIDENCIAS DE SISTEMA/
-        ├── APLICACION/          código fuente, Dockerfile, docker-compose.yml, .env.example y README
-        └── BASE DE DATOS/       script de creación, datos de prueba y modelo de datos
-Fase1/                           entregas de la Fase 1
-Documentación 24-09/             casos de uso y modelo entidad-relación iniciales
+```
+Capstone_G5_VicenteCortez/
+├── Documentación 24-09/
+│   ├── Caso de uso/
+│   │   ├── Caso de Uso General Vicente Cortez...
+│   │   └── Documentación caso de uso.docx
+│   └── Modelo-Mer/
+│       ├── VicenteCortezModelo.dmd
+│       ├── VicenteCortezModeloLogico.png
+│       └── VicenteCortezModeloRelacional.png
+├── Fase1/
+│   ├── Entrega-Grupal/
+│   │   ├── 1.4_APT122_FormativaFase1.docx
+│   │   ├── 1.5_GuiaEstudiante_Fase 1_Definicion...
+│   │   └── Presentación EV1.pdf
+│   └── Entrega-Individual/
+│       └── [Autoevaluaciones y diarios por integrante]
+├── Fase2/
+│   ├── Evidencias-Grupales/
+│   │   ├── 2.6_GuiaEstudiante_Fase 2_Informe...
+│   │   └── PLANILLA DE EVALUACION AVANCE...
+│   ├── Evidencias-Individuales/
+│   │   └── [Diarios de aprendizaje por integrante]
+│   └── Evidencias-Proyecto/
+│       └── ModeloV3.2/
+│           ├── ModeloV3.2/
+│           ├── Logical.png
+│           ├── ModeloV3.2.dmd
+│           └── Relational.png
+├── .gitignore
+└── README.md
 ```
 
-## Cómo ejecutar el sistema
 
-Ver el README de `APLICACION` o el Manual Técnico (C3). En resumen, con Docker Desktop abierto:
+### Tecnologías y arquitectura
 
-```bash
-cd "FASE 2/EVIDENCIAS PROYECTO/EVIDENCIAS DE SISTEMA/APLICACION"
-copy .env.example .env
-docker compose up -d --build
-docker compose exec web python manage.py cargar_datos_iniciales --demo
-```
+El sistema adopta una arquitectura de **Monolito Modular** organizada internamente bajo el patrón **MVT (Model – View – Template)** de Django, dividiendo el dominio en aplicaciones independientes que convergen en un núcleo central (`core`) para garantizar bajo acoplamiento e integridad transaccional^^:
 
-Luego abrir http://localhost:8000 (administrador de prueba: 11.111.111-1, clave `Peluqueria2026`).
+| **Capa**                          | **Tecnologías principales**                                                                |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| **Interfaz y experiencia móvil** | HTML5, CSS3, JavaScript y**Bootstrap 5**( *mobile-first* , renderizado en servidor)       |
+| **Backend y lógica de negocio**  | Python y**Django**(enrutamiento, middleware RBAC, vistas modulares y tareas batch)          |
+| **Acceso a datos y persistencia** | **ORM de Django**conectado a**Supabase (PostgreSQL)**en la nube                             |
+| **Notificaciones automatizadas**  | Servicio de correo electrónico ( **SMTP** ) gestionado mediante cola con reintentos        |
+| **Despliegue e infraestructura**  | Contenedores **Docker** , servidor WSGI**Gunicorn**y alojamiento en **Render** |
+
+### Equipo
+
+Proyecto Capstone de Ingeniería en Informática — **Duoc UC** (Sección 004D).
+
+Patrocinador / Cliente: **Peluquería Vicente Cortez**.
+
+* **Jonathan Molina** — Product Owner / Desarrollo
+* **Benjamín Monsalve** — Scrum Master / Desarrollo
+* **Josefa Quirilao** — Desarrollo / Aseguramiento de Calidad (QA)
+
+**Última actualización:** 7 de diciembre de 2026.
